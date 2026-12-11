@@ -1,10 +1,6 @@
-import satori from "satori";
-import { SITE } from "@/config";
-import loadGoogleFonts from "../loadGoogleFont";
-
-export default async post => {
+export default ({ title, description, siteTitle }) => {
   // タイトルが70文字を超える場合はdescriptionを表示しない
-  const showDescription = post.data.title.length <= 70;
+  const showDescription = title.length <= 70;
 
   const children = [
     {
@@ -17,7 +13,7 @@ export default async post => {
           lineHeight: 1.3,
           marginBottom: showDescription ? "30px" : "40px",
         },
-        children: post.data.title,
+        children: title,
       },
     },
   ];
@@ -32,7 +28,7 @@ export default async post => {
           lineHeight: 1.5,
           marginBottom: "40px",
         },
-        children: post.data.description,
+        children: description,
       },
     });
   }
@@ -57,17 +53,13 @@ export default async post => {
           color: "#404040",
           fontWeight: "normal",
         },
-        children: SITE.title,
+        children: siteTitle,
       },
     }
   );
 
-  const fontsText = showDescription
-    ? post.data.title + post.data.description + SITE.title
-    : post.data.title + SITE.title;
-
-  return satori(
-    {
+  return {
+    tree: {
       type: "div",
       props: {
         style: {
@@ -101,11 +93,10 @@ export default async post => {
         ],
       },
     },
-    {
+    options: {
       width: 1200,
       height: 630,
       embedFont: true,
-      fonts: await loadGoogleFonts(fontsText),
-    }
-  );
+    },
+  };
 };

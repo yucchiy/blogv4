@@ -21,9 +21,14 @@ export const getStaticPaths = (async ({ paginate }) => {
 const { page } = Astro.props;
 ---
 
-<Layout title={`${CONTENT_CONFIG.projects["unity-weekly"].title} | ${SITE.title}`}>
+<Layout
+  title={`${CONTENT_CONFIG.projects["unity-weekly"].title} | ${SITE.title}`}
+>
   <Header />
-  <Main pageTitle={CONTENT_CONFIG.projects["unity-weekly"].title} pageDesc={CONTENT_CONFIG.projects["unity-weekly"].description}>
+  <Main
+    pageTitle={CONTENT_CONFIG.projects["unity-weekly"].title}
+    pageDesc={CONTENT_CONFIG.projects["unity-weekly"].description}
+  >
     <ul>
       {page.data.map(post => <Card {...post} />)}
     </ul>

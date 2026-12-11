@@ -64,6 +64,7 @@ blogv4/
 技術記事を管理します。
 
 **スキーマ**:
+
 ```typescript
 {
   title: string;
@@ -81,6 +82,7 @@ blogv4/
 プロジェクト記事（Unity Weekly、チュートリアルシリーズなど）を管理します。
 
 **スキーマ**:
+
 ```typescript
 {
   type: "unity-weekly" | "directx12-csharp" | "opentk-opengl";
@@ -194,10 +196,11 @@ const blog = defineCollection({
     pattern: "**/*.{md,markdown}",
     base: `./${BLOG_PATH}`,
   }),
-  schema: ({ image }) => z.object({
-    title: z.string(),
-    // ...
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      // ...
+    }),
 });
 ```
 
@@ -229,11 +232,10 @@ Pagefindによるクライアントサイド検索を実装しています。
 
 ## コマンド
 
-| コマンド | 説明 |
-|:---|:---|
-| `npm install` | 依存関係のインストール |
-| `npm run dev` | 開発サーバー起動（`localhost:4321`） |
-| `npm run build` | 本番ビルド（`./dist/`に出力） |
-| `npm run preview` | ビルド結果のプレビュー |
-| `npm run sync` | TypeScript型定義の生成 |
-
+| コマンド          | 説明                                 |
+| :---------------- | :----------------------------------- |
+| `npm install`     | 依存関係のインストール               |
+| `npm run dev`     | 開発サーバー起動（`localhost:4321`） |
+| `npm run build`   | 本番ビルド（`./dist/`に出力）        |
+| `npm run preview` | ビルド結果のプレビュー               |
+| `npm run sync`    | TypeScript型定義の生成               |

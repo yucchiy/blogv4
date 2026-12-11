@@ -41,15 +41,6 @@ const date = datetime.format("YYYY年M月D日"); // e.g., '2025年3月22日'
       size === "sm" ? "size-4" : "size-5",
     ]}
   />
-  {
-    isModified && (
-      <span class="text-sm">
-        更新:
-      </span>
-    )
-  }
-  <time
-    class="text-sm"
-    datetime={datetime.toISOString()}>{date}</time
-  >
+  {isModified && <span class="text-sm">更新:</span>}
+  <time class="text-sm" datetime={datetime.toISOString()}>{date}</time>
 </div>

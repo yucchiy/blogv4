@@ -1,10 +1,6 @@
-import satori from "satori";
-import { SITE } from "@/config";
-import loadGoogleFonts from "../loadGoogleFont";
-
-export default async () => {
-  return satori(
-    {
+export default ({ title, description, hostname }) => {
+  return {
+    tree: {
       type: "div",
       props: {
         style: {
@@ -40,7 +36,7 @@ export default async () => {
                     color: "#262626",
                     marginBottom: "24px",
                   },
-                  children: SITE.title,
+                  children: title,
                 },
               },
               {
@@ -51,7 +47,7 @@ export default async () => {
                     color: "#404040",
                     marginBottom: "40px",
                   },
-                  children: SITE.desc,
+                  children: description,
                 },
               },
               {
@@ -69,7 +65,7 @@ export default async () => {
                 type: "div",
                 props: {
                   style: { fontSize: 28, color: "#606060" },
-                  children: new URL(SITE.website).hostname,
+                  children: hostname,
                 },
               },
             ],
@@ -77,11 +73,10 @@ export default async () => {
         },
       },
     },
-    {
+    options: {
       width: 1200,
       height: 630,
       embedFont: true,
-      fonts: await loadGoogleFonts(SITE.title + SITE.desc + SITE.website),
-    }
-  );
+    },
+  };
 };

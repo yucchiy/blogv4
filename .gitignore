@@ -41,3 +41,6 @@ logs/
 
 # Claude Code configuration
 .claude/
+
+# Generated Open Graph images and pinned font downloads
+.og-image-cache/

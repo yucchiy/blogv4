@@ -25,13 +25,16 @@ const { title, description, pubDatetime, tags } = post.data;
 const { Content } = await render(post);
 
 const ogImageUrl = post.data.ogImage
-  ? (typeof post.data.ogImage === "string" ? post.data.ogImage : post.data.ogImage.src)
+  ? typeof post.data.ogImage === "string"
+    ? post.data.ogImage
+    : post.data.ogImage.src
   : `/project/unity-weekly/${post.id.replace("unity-weekly/", "")}/index.png`;
 
 // 前後の記事を取得
 const currentIndex = posts.findIndex(p => p.id === post.id);
 const prevPost = currentIndex > 0 ? posts[currentIndex - 1] : null;
-const nextPost = currentIndex < posts.length - 1 ? posts[currentIndex + 1] : null;
+const nextPost =
+  currentIndex < posts.length - 1 ? posts[currentIndex + 1] : null;
 
 // Unity Weeklyの場合のURL生成
 function getProjectPostUrl(projectPost: CollectionEntry<"projects">) {
@@ -42,11 +45,13 @@ function getProjectPostUrl(projectPost: CollectionEntry<"projects">) {
   // 他のプロジェクトタイプの対応は今後追加
   return `/project/${projectPost.id}`;
 }
-
-const currentUrl = getProjectPostUrl(post);
 ---
 
-<Layout title={`${title} | ${SITE.title}`} description={description} ogImage={ogImageUrl}>
+<Layout
+  title={`${title} | ${SITE.title}`}
+  description={description}
+  ogImage={ogImageUrl}
+>
   <Header />
   <BackButton />
   <main
@@ -59,7 +64,7 @@ const currentUrl = getProjectPostUrl(post);
   >
     <h1
       transition:name={slugifyStr(title)}
-      class="inline-block text-balance text-2xl font-semibold tracking-tight text-heading sm:text-3xl"
+      class="inline-block text-2xl font-semibold tracking-tight text-balance text-heading sm:text-3xl"
     >
       {title}
     </h1>
@@ -74,9 +79,7 @@ const currentUrl = getProjectPostUrl(post);
     <div class="mt-5">
       <ShareLinks title={title} compact />
       <ul class="mt-2 flex flex-wrap items-center gap-1">
-        {tags.map(tag => (
-          <Tag tag={slugifyStr(tag)} tagName={tag} size="lg" />
-        ))}
+        {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} size="lg" />)}
       </ul>
     </div>
     <article
@@ -89,9 +92,7 @@ const currentUrl = getProjectPostUrl(post);
     <hr class="my-8 border-dashed" />
 
     <ul class="my-4 flex flex-wrap items-center gap-1">
-      {tags.map(tag => (
-        <Tag tag={slugifyStr(tag)} tagName={tag} size="lg" />
-      ))}
+      {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} size="lg" />)}
     </ul>
 
     <ShareLinks title={title} />
@@ -104,10 +105,7 @@ const currentUrl = getProjectPostUrl(post);
     <div data-pagefind-ignore class="grid grid-cols-1 gap-6 sm:grid-cols-2">
       {
         prevPost && (
-          <a
-            href={getProjectPostUrl(prevPost)}
-            class="group flex w-full gap-2"
-          >
+          <a href={getProjectPostUrl(prevPost)} class="group flex w-full gap-2">
             <IconChevronLeft class="mt-0.5 inline-block size-5 flex-none rtl:rotate-180" />
             <div>
               <span class="text-sm text-foreground/70">Previous Post</span>
@@ -267,27 +265,27 @@ const currentUrl = getProjectPostUrl(post);
 
   /** Initialize GLightbox for image zoom functionality */
   function initializeLightbox() {
-    const images = document.querySelectorAll('.app-prose img');
+    const images = document.querySelectorAll(".app-prose img");
 
-    images.forEach((img) => {
+    images.forEach(img => {
       // data属性を設定してライトボックス対象として識別（個別表示）
-      img.setAttribute('data-glightbox', '');
+      img.setAttribute("data-glightbox", "");
 
       // alt属性があればタイトルとして表示
       if (img.alt) {
-        img.setAttribute('title', img.alt);
+        img.setAttribute("title", img.alt);
       }
     });
 
     // GLightboxインスタンス作成
-    const lightbox = GLightbox({
-      selector: '[data-glightbox]',
-      descPosition: 'bottom',
+    GLightbox({
+      selector: "[data-glightbox]",
+      descPosition: "bottom",
       touchNavigation: true,
       keyboardNavigation: false,
       closeOnOutsideClick: true,
-      openEffect: 'zoom',
-      closeEffect: 'zoom',
+      openEffect: "zoom",
+      closeEffect: "zoom",
       zoomable: true,
       draggable: true,
     });

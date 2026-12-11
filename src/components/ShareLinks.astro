@@ -13,10 +13,12 @@ const URL = Astro.url;
 
 {
   SHARE_LINKS.length > 0 && (
-    <div class:list={[
-      "flex items-center gap-1",
-      { "flex-col md:items-start": !compact }
-    ]}>
+    <div
+      class:list={[
+        "flex items-center gap-1",
+        { "flex-col md:items-start": !compact },
+      ]}
+    >
       {!compact && <span class="italic">Share this post on:</span>}
       <div class="flex items-center">
         {SHARE_LINKS.map(social => {
@@ -26,16 +28,13 @@ const URL = Astro.url;
             shareUrl = `${social.href}${URL}&text=${encodeURIComponent(title)}`;
           }
 
-          const iconClass = social.iconStyle === "outline"
-            ? `fill-transparent stroke-current stroke-2 opacity-70 hover:opacity-100 ${compact ? "size-5" : "size-6"}`
-            : `fill-current opacity-70 hover:opacity-100 ${compact ? "size-5" : "size-6"}`;
+          const iconClass =
+            social.iconStyle === "outline"
+              ? `fill-transparent stroke-current stroke-2 opacity-70 hover:opacity-100 ${compact ? "size-5" : "size-6"}`
+              : `fill-current opacity-70 hover:opacity-100 ${compact ? "size-5" : "size-6"}`;
 
           return (
-            <LinkButton
-              href={shareUrl}
-              class="p-1"
-              title={social.linkTitle}
-            >
+            <LinkButton href={shareUrl} class="p-1" title={social.linkTitle}>
               <social.icon class={iconClass} />
               <span class="sr-only">{social.linkTitle}</span>
             </LinkButton>

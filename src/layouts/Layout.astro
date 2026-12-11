@@ -4,6 +4,7 @@ import {
   PUBLIC_GA_MEASUREMENT_ID,
 } from "astro:env/client";
 import { SITE } from "@/config";
+import GoogleAnalytics from "@/components/GoogleAnalytics.astro";
 import "@/styles/global.css";
 
 export interface Props {
@@ -98,7 +99,11 @@ const structuredData = {
     <meta property="twitter:url" content={canonicalURL} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
-    {socialImageURL && <meta property="twitter:image" content={socialImageURL} />}
+    {
+      socialImageURL && (
+        <meta property="twitter:image" content={socialImageURL} />
+      )
+    }
 
     <!-- Google JSON-LD Structured data -->
     <script
@@ -131,23 +136,8 @@ const structuredData = {
     }
 
     {
-      // Google Analytics (GA4)
-      // Learn more: https://support.google.com/analytics/answer/9539598
       PUBLIC_GA_MEASUREMENT_ID && (
-        <>
-          <script
-            async
-            src={`https://www.googletagmanager.com/gtag/js?id=${PUBLIC_GA_MEASUREMENT_ID}`}
-          ></script>
-          <script is:inline define:vars={{ PUBLIC_GA_MEASUREMENT_ID }}>
-            window.dataLayer = window.dataLayer || [];
-            function gtag() {
-              dataLayer.push(arguments);
-            }
-            gtag("js", new Date());
-            gtag("config", PUBLIC_GA_MEASUREMENT_ID);
-          </script>
-        </>
+        <GoogleAnalytics measurementId={PUBLIC_GA_MEASUREMENT_ID} />
       )
     }
 

@@ -3,7 +3,6 @@ title: プロフィール
 layout: ../../layouts/MarkdownPage.astro
 ---
 
-
 ### 氏名
 
 向井 祐一郎
@@ -35,11 +34,11 @@ layout: ../../layouts/MarkdownPage.astro
 
 ### 研究業績
 
-- 向井 祐一郎, 和田 俊和, "Accelerating Diverse Density for Keypoint Reduction", IPSJ SIG Notes. CVIM ( Information Processing Society of Japan (IPSJ) )  2015 ( 28 ) 1 - 6   2015.01
-- Toshikazu Wada, Yuichi Mukai, "Fast Keypoint Reduction for Image Retrieval by Accelerated Diverse Density Computation.", IEEE International Conference on Data Mining (ICDM) 2015     102 - 107   2015  [Refereed] [[PDF](https://www.computer.org/csdl/proceedings-article/icdmw/2015/8493a102/12OmNzC5SL2)]
-- MUKAI Yuichiro, WADA Toshikazu, OIKE Hiroshi, "Removal of Show-through for One-side Scanned Document by Discrete Optimization", Technical report of IEICE. PRMU ( The Institute of Electronics, Information and Communication Engineers )  112 ( 495 ) 81 - 86   2013.03
-- 向井 祐一郎, 和田 俊和, "Belief Propagation によるオプティカルフロー推定の高速化・高精度化", MIRU2012第15回画像の認識・理解シンポジウム論文集   2012   IS1-21   2012.08  [Refereed]
-- MUKAI Yuichiro, OIKE Hiroshi, WADA Toshikazu, "A Study on Norm Selection for CV algorithms", IEICE technical report ( The Institute of Electronics, Information and Communication Engineers )  111 ( 77 ) 73 - 78   2011.05
+- 向井 祐一郎, 和田 俊和, "Accelerating Diverse Density for Keypoint Reduction", IPSJ SIG Notes. CVIM ( Information Processing Society of Japan (IPSJ) ) 2015 ( 28 ) 1 - 6 2015.01
+- Toshikazu Wada, Yuichi Mukai, "Fast Keypoint Reduction for Image Retrieval by Accelerated Diverse Density Computation.", IEEE International Conference on Data Mining (ICDM) 2015 102 - 107 2015 [Refereed] [[PDF](https://www.computer.org/csdl/proceedings-article/icdmw/2015/8493a102/12OmNzC5SL2)]
+- MUKAI Yuichiro, WADA Toshikazu, OIKE Hiroshi, "Removal of Show-through for One-side Scanned Document by Discrete Optimization", Technical report of IEICE. PRMU ( The Institute of Electronics, Information and Communication Engineers ) 112 ( 495 ) 81 - 86 2013.03
+- 向井 祐一郎, 和田 俊和, "Belief Propagation によるオプティカルフロー推定の高速化・高精度化", MIRU2012第15回画像の認識・理解シンポジウム論文集 2012 IS1-21 2012.08 [Refereed]
+- MUKAI Yuichiro, OIKE Hiroshi, WADA Toshikazu, "A Study on Norm Selection for CV algorithms", IEICE technical report ( The Institute of Electronics, Information and Communication Engineers ) 111 ( 77 ) 73 - 78 2011.05
 
 ### 書籍
 

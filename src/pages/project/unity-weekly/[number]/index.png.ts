@@ -9,7 +9,9 @@ export async function getStaticPaths() {
   }
 
   const projects = await getCollection("projects").then(p =>
-    p.filter(({ data }) => data.type === "unity-weekly" && !data.draft && !data.ogImage)
+    p.filter(
+      ({ data }) => data.type === "unity-weekly" && !data.draft && !data.ogImage
+    )
   );
 
   return projects.map(post => ({
@@ -26,7 +28,9 @@ export const GET: APIRoute = async ({ props }) => {
     });
   }
 
-  const buffer = await generateOgImageForPost(props as CollectionEntry<"projects">);
+  const buffer = await generateOgImageForPost(
+    props as CollectionEntry<"projects">
+  );
   return new Response(new Uint8Array(buffer), {
     headers: { "Content-Type": "image/png" },
   });

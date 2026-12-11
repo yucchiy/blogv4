@@ -77,7 +77,6 @@ import IconArrowNarrowUp from "@/assets/icons/IconArrowNarrowUp.svg";
       if (footer && window.innerWidth < 768) {
         const footerRect = footer.getBoundingClientRect();
         const viewportHeight = window.innerHeight;
-        const buttonHeight = 56 + 32; // size-14 (56px) + bottom-8 (32px)
 
         if (footerRect.top < viewportHeight) {
           const offset = viewportHeight - footerRect.top + 16;

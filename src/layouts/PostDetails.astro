@@ -95,7 +95,7 @@ const nextPost =
   >
     <h1
       transition:name={slugifyStr(title)}
-      class="inline-block text-balance text-2xl font-semibold tracking-tight text-heading sm:text-3xl"
+      class="inline-block text-2xl font-semibold tracking-tight text-balance text-heading sm:text-3xl"
     >
       {title}
     </h1>
@@ -113,9 +113,7 @@ const nextPost =
     <div class="mt-5">
       <ShareLinks title={title} compact />
       <ul class="mt-2 flex flex-wrap items-center gap-1">
-        {tags.map(tag => (
-          <Tag tag={slugifyStr(tag)} tagName={tag} size="lg" />
-        ))}
+        {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} size="lg" />)}
       </ul>
     </div>
     <article
@@ -130,9 +128,7 @@ const nextPost =
     <EditPost class="sm:hidden" {hideEditPost} {post} />
 
     <ul class="my-4 flex flex-wrap items-center gap-1">
-      {tags.map(tag => (
-        <Tag tag={slugifyStr(tag)} tagName={tag} size="lg" />
-      ))}
+      {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} size="lg" />)}
     </ul>
 
     <ShareLinks title={title} />
@@ -308,27 +304,27 @@ const nextPost =
 
   /** Initialize GLightbox for image zoom functionality */
   function initializeLightbox() {
-    const images = document.querySelectorAll('.app-prose img');
+    const images = document.querySelectorAll(".app-prose img");
 
-    images.forEach((img) => {
+    images.forEach(img => {
       // data属性を設定してライトボックス対象として識別（個別表示）
-      img.setAttribute('data-glightbox', '');
+      img.setAttribute("data-glightbox", "");
 
       // alt属性があればタイトルとして表示
       if (img.alt) {
-        img.setAttribute('title', img.alt);
+        img.setAttribute("title", img.alt);
       }
     });
 
     // GLightboxインスタンス作成
-    const lightbox = GLightbox({
-      selector: '[data-glightbox]',
-      descPosition: 'bottom',
+    GLightbox({
+      selector: "[data-glightbox]",
+      descPosition: "bottom",
       touchNavigation: true, // ピンチズームを有効化するためtrueに設定（個別表示のため実質スワイプ切り替えなし）
       keyboardNavigation: false, // 矢印キー切り替えなし
       closeOnOutsideClick: true,
-      openEffect: 'zoom',
-      closeEffect: 'zoom',
+      openEffect: "zoom",
+      closeEffect: "zoom",
       zoomable: true, // ピンチインアウトによるズームを有効化
       draggable: true, // ドラッグによる移動を有効化
     });
