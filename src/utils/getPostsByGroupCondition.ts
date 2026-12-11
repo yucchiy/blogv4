@@ -6,7 +6,9 @@ interface GroupFunction<T> {
   (item: T, index?: number): GroupKey;
 }
 
-const getPostsByGroupCondition = <T extends CollectionEntry<"blog"> | CollectionEntry<"projects">>(
+const getPostsByGroupCondition = <
+  T extends CollectionEntry<"blog"> | CollectionEntry<"projects">,
+>(
   posts: T[],
   groupFunction: GroupFunction<T>
 ) => {

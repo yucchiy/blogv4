@@ -1,0 +1,17 @@
+---
+const { measurementId } = Astro.props as { measurementId: string };
+---
+
+<script
+  async
+  src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+<script is:inline define:vars={{ PUBLIC_GA_MEASUREMENT_ID: measurementId }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    // Preserve the Arguments object queued by Google's gtag snippet.
+    // eslint-disable-next-line prefer-rest-params
+    dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", PUBLIC_GA_MEASUREMENT_ID);
+</script>

@@ -11,10 +11,14 @@ interface Tag {
 // オーバーロード定義
 function getUniqueTags(posts: CollectionEntry<"blog">[]): Tag[];
 function getUniqueTags(posts: CollectionEntry<"projects">[]): Tag[];
-function getUniqueTags(posts: (CollectionEntry<"blog"> | CollectionEntry<"projects">)[]): Tag[];
+function getUniqueTags(
+  posts: (CollectionEntry<"blog"> | CollectionEntry<"projects">)[]
+): Tag[];
 
 // 実装
-function getUniqueTags(posts: (CollectionEntry<"blog"> | CollectionEntry<"projects">)[]): Tag[] {
+function getUniqueTags(
+  posts: (CollectionEntry<"blog"> | CollectionEntry<"projects">)[]
+): Tag[] {
   const filteredPosts = posts.filter(post => {
     if (post.collection === "blog") {
       return postFilter(post as CollectionEntry<"blog">);

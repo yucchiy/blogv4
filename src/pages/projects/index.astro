@@ -58,17 +58,19 @@ const projects = [
 >
   <Header />
   <main id="main-content">
-    <section class="pb-4 pt-12">
+    <section class="pt-12 pb-4">
       <h1 class="text-2xl font-semibold sm:text-3xl">Projects</h1>
-      <p class="mt-2 mb-6">継続的に取り組んでいるプロジェクト・連載コンテンツの一覧です。</p>
+      <p class="mt-2 mb-6">
+        継続的に取り組んでいるプロジェクト・連載コンテンツの一覧です。
+      </p>
     </section>
     {
       projects.length > 0 ? (
         <>
-          {projects.map((project, index) => (
+          {projects.map(project => (
             <>
               <Hr />
-              <section id={project.id} class="pb-6 pt-12">
+              <section id={project.id} class="pt-12 pb-6">
                 <h2 class="text-2xl font-semibold tracking-wide">
                   {project.title}
                 </h2>

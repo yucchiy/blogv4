@@ -94,7 +94,7 @@
     }
 
     li {
-      @apply marker:text-foreground/70 my-1;
+      @apply my-1 marker:text-foreground/70;
     }
 
     /* ネストされたリストの余白を詰める */
@@ -108,7 +108,7 @@
     }
 
     img {
-      @apply mx-auto border border-border cursor-pointer transition-opacity hover:opacity-80;
+      @apply mx-auto cursor-pointer border border-border transition-opacity hover:opacity-80;
     }
 
     figcaption {

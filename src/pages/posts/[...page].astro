@@ -20,7 +20,10 @@ const { page } = Astro.props;
 
 <Layout title={`${CONTENT_CONFIG.posts.title} | ${SITE.title}`}>
   <Header />
-  <Main pageTitle={CONTENT_CONFIG.posts.title} pageDesc={CONTENT_CONFIG.posts.description}>
+  <Main
+    pageTitle={CONTENT_CONFIG.posts.title}
+    pageDesc={CONTENT_CONFIG.posts.description}
+  >
     <ul>
       {page.data.map(data => <Card {...data} />)}
     </ul>

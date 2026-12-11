@@ -1,9 +1,15 @@
 import type { CollectionEntry } from "astro:content";
 import postFilter from "./postFilter";
 
-function getSortedPosts(posts: CollectionEntry<"blog">[]): CollectionEntry<"blog">[];
-function getSortedPosts(posts: CollectionEntry<"projects">[]): CollectionEntry<"projects">[];
-function getSortedPosts(posts: CollectionEntry<"blog">[] | CollectionEntry<"projects">[]): CollectionEntry<"blog">[] | CollectionEntry<"projects">[] {
+function getSortedPosts(
+  posts: CollectionEntry<"blog">[]
+): CollectionEntry<"blog">[];
+function getSortedPosts(
+  posts: CollectionEntry<"projects">[]
+): CollectionEntry<"projects">[];
+function getSortedPosts(
+  posts: CollectionEntry<"blog">[] | CollectionEntry<"projects">[]
+): CollectionEntry<"blog">[] | CollectionEntry<"projects">[] {
   if (posts.length === 0) return posts;
 
   const isBlog = posts[0].collection === "blog";
