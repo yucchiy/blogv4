@@ -89,7 +89,8 @@ const nextPost =
   <main
     id="main-content"
     class:list={[
-      "mx-auto w-full max-w-app px-4 pb-12",
+      // 狭い幅では、一番下で Back to top が前後の記事の題名に重ならない分だけ空ける
+      "mx-auto w-full max-w-app px-4 pb-28 lg:pb-12",
       { "mt-8": !SITE.showBackButton },
     ]}
     data-pagefind-body
