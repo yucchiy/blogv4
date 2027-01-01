@@ -21,7 +21,7 @@
     }
 
     h2 {
-      @apply mt-16 heading-mark mb-5 text-[1.875rem];
+      @apply mt-16 mb-5 text-[1.875rem];
     }
 
     h3 {
@@ -157,7 +157,7 @@
 
   /* ===== Code Blocks & Syntax Highlighting ===== */
   .astro-code {
-    @apply flex rounded bg-muted text-(--shiki-light) outline-border [&_span]:text-(--shiki-light);
+    @apply flex rounded bg-muted px-4 py-4.5 text-(--shiki-light) outline-border sm:px-6 [&_span]:text-(--shiki-light);
   }
 
   html[data-theme="dark"] .astro-code {

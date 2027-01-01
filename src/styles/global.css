@@ -91,18 +91,6 @@ html[data-theme="dark"] {
   text-wrap: balance;
 }
 
-/* 大見出しの上に置く短い線 */
-@utility heading-mark {
-  &::before {
-    content: "";
-    display: block;
-    width: 2rem;
-    height: 3px;
-    margin-bottom: 0.875rem;
-    background-color: var(--accent);
-  }
-}
-
 .active-nav {
   @apply underline decoration-solid decoration-2 underline-offset-4;
 }
