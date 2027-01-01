@@ -10,22 +10,22 @@
     h3,
     h4,
     th {
-      @apply mb-3 font-semibold tracking-tight;
+      @apply mb-3 font-bold tracking-tight break-phrase;
       color: var(--heading);
       font-style: normal;
       line-height: 1.4;
     }
 
     h1 {
-      @apply text-3xl;
+      @apply text-4xl;
     }
 
     h2 {
-      @apply text-2xl;
+      @apply mt-16 heading-mark mb-5 text-[1.875rem];
     }
 
     h3 {
-      @apply text-xl;
+      @apply text-[1.3125rem];
     }
 
     h4 {
@@ -41,7 +41,7 @@
       }
 
       h2 {
-        @apply text-xl;
+        @apply mt-12 mb-4 text-2xl;
       }
 
       h3 {
@@ -131,7 +131,7 @@
     }
 
     code {
-      @apply rounded bg-muted/75 p-1 break-words text-foreground before:content-none after:content-none;
+      @apply rounded bg-muted px-1.5 py-0.5 font-medium break-words text-foreground before:content-none after:content-none;
     }
 
     .astro-code code {
@@ -157,11 +157,11 @@
 
   /* ===== Code Blocks & Syntax Highlighting ===== */
   .astro-code {
-    @apply flex border bg-(--shiki-light-bg) text-(--shiki-light) outline-border [&_span]:text-(--shiki-light);
+    @apply flex rounded bg-muted text-(--shiki-light) outline-border [&_span]:text-(--shiki-light);
   }
 
   html[data-theme="dark"] .astro-code {
-    @apply bg-(--shiki-dark-bg) text-(--shiki-dark) [&_span]:text-(--shiki-dark);
+    @apply text-(--shiki-dark) [&_span]:text-(--shiki-dark);
   }
 
   /* Styles for Shiki transformers */

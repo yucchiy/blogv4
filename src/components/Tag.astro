@@ -4,19 +4,22 @@ export interface Props {
   tagName: string;
   size?: "sm" | "lg";
   count?: number;
+  plain?: boolean;
 }
 
-const { tag, tagName, size = "sm", count } = Astro.props;
+const { tag, tagName, size = "sm", count, plain = false } = Astro.props;
 ---
 
 <li class="inline">
   <a
     href={`/tags/${tag}`}
     transition:name={tag}
-    class:list={[
-      "rounded bg-accent/10 px-2 py-1 text-foreground/80 hover:bg-accent/20 hover:text-accent",
-      { "px-1.5 py-0.5 text-sm": size === "sm" },
-    ]}
+    class:list={plain
+      ? "text-[0.9375rem] text-accent underline underline-offset-4 hover:decoration-2"
+      : [
+          "rounded bg-accent/10 px-2 py-1 text-foreground/80 hover:bg-accent/20 hover:text-accent",
+          { "px-1.5 py-0.5 text-sm": size === "sm" },
+        ]}
   >
     {tagName}{count != null && <span class="ml-1 opacity-60">({count})</span>}
   </a>

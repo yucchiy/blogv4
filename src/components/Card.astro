@@ -9,9 +9,10 @@ type ProjectEntry = CollectionEntry<"projects">;
 
 export type Props = (BlogEntry | ProjectEntry) & {
   variant?: "h2" | "h3";
+  compact?: boolean;
 };
 
-const { variant = "h2", data, id, filePath } = Astro.props;
+const { variant = "h2", compact = false, data, id, filePath } = Astro.props;
 
 const { title, pubDatetime } = data;
 const description = data.description;
@@ -23,11 +24,14 @@ const postUrl = getPath(id, filePath);
 
 const headerProps = {
   style: { viewTransitionName: slugifyStr(title) },
-  class: "text-xl font-semibold leading-snug decoration-dashed hover:underline",
+  class: [
+    "break-phrase font-bold leading-[1.45] decoration-dashed hover:underline",
+    compact ? "text-lg" : "text-xl sm:text-[1.4375rem]",
+  ].join(" "),
 };
 ---
 
-<li class="my-8">
+<li class={compact ? "my-7" : "my-10"}>
   <a
     href={postUrl}
     class="inline-block text-heading decoration-dashed underline-offset-4 focus-visible:no-underline focus-visible:underline-offset-0"
@@ -40,10 +44,17 @@ const headerProps = {
       )
     }
   </a>
-  <Datetime {pubDatetime} {modDatetime} {timezone} class="my-2" />
+  <Datetime
+    {pubDatetime}
+    {modDatetime}
+    {timezone}
+    class={compact ? "my-0.5" : "my-1.5"}
+  />
   {
     description && (
-      <p class="mt-2 line-clamp-2 text-foreground/80">{description}</p>
+      <p class="line-clamp-2 text-[0.9375rem] leading-relaxed text-foreground/80">
+        {description}
+      </p>
     )
   }
 </li>
