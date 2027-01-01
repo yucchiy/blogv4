@@ -87,8 +87,9 @@ html[data-theme="dark"] {
   max-width: 50rem;
 }
 
-/* 日本語の題名を、文節の途中で改行しにくくする */
+/* 日本語の題名を、文節の途中で改行しにくくし、かなの字間を詰める */
 @utility break-phrase {
+  font-feature-settings: "palt";
   word-break: auto-phrase;
   overflow-wrap: anywhere;
   text-wrap: balance;

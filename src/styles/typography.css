@@ -4,13 +4,21 @@
   /* ===== Override default Tailwind Typography styles ===== */
   .app-prose {
     @apply prose prose-lg;
+    line-break: strict;
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      @apply mb-3 break-phrase;
+    }
 
     h1,
     h2,
     h3,
     h4,
     th {
-      @apply mb-3 font-bold tracking-tight break-phrase;
+      @apply font-bold;
       color: var(--heading);
       font-style: normal;
       line-height: 1.4;
@@ -54,7 +62,7 @@
 
       /* モバイルでの可読性向上 */
       p {
-        line-height: 1.65;
+        line-height: 1.75;
       }
 
       ul,
@@ -115,10 +123,24 @@
       @apply opacity-75;
     }
 
+    .table-scroll {
+      @apply my-8 overflow-x-auto focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-dashed;
+
+      table {
+        @apply my-0;
+      }
+    }
+
     table {
       th,
       td {
-        @apply border border-border p-2;
+        @apply min-w-18 border border-border p-2;
+      }
+
+      /* 2 列の表は文章が多いので、列が細くなりすぎないようにする */
+      :is(th, td):first-child:nth-last-child(2),
+      :is(th, td):nth-child(2):last-child {
+        @apply min-w-36;
       }
 
       th {
@@ -126,7 +148,7 @@
       }
 
       code {
-        @apply break-all sm:break-normal;
+        overflow-wrap: normal;
       }
     }
 
