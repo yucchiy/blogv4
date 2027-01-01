@@ -9,6 +9,7 @@ import EditPost from "@/components/EditPost.astro";
 import ShareLinks from "@/components/ShareLinks.astro";
 import BackButton from "@/components/BackButton.astro";
 import BackToTopButton from "@/components/BackToTopButton.astro";
+import TableOfContents from "@/components/TableOfContents.astro";
 import { getPath } from "@/utils/getPath";
 import { slugifyStr } from "@/utils/slugify";
 import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
@@ -35,7 +36,7 @@ const {
   hideEditPost,
 } = post.data;
 
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 
 let ogImageUrl: string | undefined;
 
@@ -88,40 +89,38 @@ const nextPost =
   <main
     id="main-content"
     class:list={[
-      "mx-auto w-full max-w-app px-4 pb-12",
+      // 狭い幅では、一番下で Back to top が前後の記事の題名に重ならない分だけ空ける
+      "mx-auto w-full max-w-app px-4 pb-28 lg:pb-12",
       { "mt-8": !SITE.showBackButton },
     ]}
     data-pagefind-body
   >
     <h1
       transition:name={slugifyStr(title)}
-      class="inline-block text-2xl font-semibold tracking-tight text-balance text-heading sm:text-3xl"
+      class="break-phrase text-[1.625rem] leading-[1.4] font-bold text-heading sm:text-[2.25rem]"
     >
       {title}
     </h1>
-    <div class="mt-4 flex items-center gap-2">
+    <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
       <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
-      <span
-        aria-hidden="true"
-        class:list={[
-          "max-sm:hidden",
-          { hidden: !SITE.editPost.enabled || hideEditPost },
-        ]}>|</span
-      >
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />
-    </div>
-    <div class="mt-5">
-      <ShareLinks title={title} compact />
-      <ul class="mt-2 flex flex-wrap items-center gap-1">
-        {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} size="lg" />)}
+      <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} plain />)}
       </ul>
+      <div class="ms-auto">
+        <ShareLinks title={title} compact />
+      </div>
     </div>
-    <article
-      id="article"
-      class="app-prose mx-auto mt-10 max-w-app prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)"
-    >
-      <Content />
-    </article>
+    <TableOfContents {headings} variant="inline" />
+    <div class="relative mt-12">
+      <article
+        id="article"
+        class="app-prose mx-auto max-w-app prose-pre:bg-muted"
+      >
+        <Content />
+      </article>
+      <TableOfContents {headings} variant="side" />
+    </div>
 
     <hr class="my-8 border-dashed" />
 
@@ -261,18 +260,9 @@ const nextPost =
       const wrapper = document.createElement("div");
       wrapper.style.position = "relative";
 
-      // Check if --file-name-offset custom property exists
-      const computedStyle = getComputedStyle(codeBlock);
-      const hasFileNameOffset =
-        computedStyle.getPropertyValue("--file-name-offset").trim() !== "";
-
-      // Determine the top positioning class
-      const topClass = hasFileNameOffset
-        ? "top-(--file-name-offset)"
-        : "-top-3";
-
       const copyButton = document.createElement("button");
-      copyButton.className = `copy-code absolute end-3 ${topClass} rounded bg-muted border border-muted px-2 py-1 text-xs leading-4 text-foreground font-medium`;
+      copyButton.className =
+        "copy-code absolute end-2 top-2 rounded bg-muted px-2 py-1 text-xs leading-4 text-foreground/75 hover:text-foreground";
       copyButton.innerHTML = copyButtonLabel;
       codeBlock.setAttribute("tabindex", "0");
       codeBlock.appendChild(copyButton);
@@ -280,6 +270,16 @@ const nextPost =
       // wrap codebock with relative parent element
       codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
       wrapper.appendChild(codeBlock);
+
+      // 1 行目が長くてボタンと重なる時は、コードをボタンの下まで下げる
+      const firstLine = codeBlock.querySelector(".line");
+      if (
+        firstLine &&
+        firstLine.getBoundingClientRect().right >
+          copyButton.getBoundingClientRect().left
+      ) {
+        codeBlock.style.paddingTop = "2.25rem";
+      }
 
       copyButton.addEventListener("click", async () => {
         await copyCode(codeBlock, copyButton);

@@ -5,9 +5,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
-import Hr from "@/components/Hr.astro";
 import getSortedPosts from "@/utils/getSortedPosts";
-import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import { SITE, CONTENT_CONFIG } from "@/config";
 
 // 全プロジェクトを取得
@@ -59,8 +57,8 @@ const projects = [
   <Header />
   <main id="main-content">
     <section class="pt-12 pb-4">
-      <h1 class="text-2xl font-semibold sm:text-3xl">Projects</h1>
-      <p class="mt-2 mb-6">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Projects</h1>
+      <p class="mt-2 mb-6 text-[0.9375rem] text-foreground/80">
         継続的に取り組んでいるプロジェクト・連載コンテンツの一覧です。
       </p>
     </section>
@@ -69,23 +67,26 @@ const projects = [
         <>
           {projects.map(project => (
             <>
-              <Hr />
               <section id={project.id} class="pt-12 pb-6">
-                <h2 class="text-2xl font-semibold tracking-wide">
+                <h2 class="text-[1.75rem] leading-tight font-bold tracking-tight sm:text-[2rem]">
                   {project.title}
                 </h2>
-                <p class="my-2 text-foreground/80">{project.description}</p>
+                <p class="my-2 text-[0.9375rem] text-foreground/80">
+                  {project.description}
+                </p>
                 <ul>
                   {project.posts.map(post => (
-                    <Card {...post} variant="h3" />
+                    <Card {...post} variant="h3" compact />
                   ))}
                 </ul>
               </section>
 
               <div class="my-8 text-center">
-                <LinkButton href={project.url}>
+                <LinkButton
+                  href={project.url}
+                  class="text-accent underline underline-offset-4 hover:decoration-2"
+                >
                   全ての記事を見る
-                  <IconArrowRight class="inline-block rtl:-rotate-180" />
                 </LinkButton>
               </div>
             </>

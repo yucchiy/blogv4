@@ -9,6 +9,9 @@ import {
   transformerNotationHighlight,
   transformerNotationWordHighlight,
 } from "@shikijs/transformers";
+import { rehypeWrapTables } from "./src/utils/rehype/wrapTables";
+import { remarkJoinJapaneseLines } from "./src/utils/remark/joinJapaneseLines";
+import { transformerCommentColor } from "./src/utils/transformers/commentColor";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { SITE } from "./src/config";
 
@@ -28,16 +31,19 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [
+        remarkJoinJapaneseLines,
         remarkToc,
         [remarkCollapse, { test: "Table of contents" }],
       ],
+      rehypePlugins: [rehypeWrapTables],
     }),
     shikiConfig: {
       // For more themes, visit https://shiki.style/themes
-      themes: { light: "vitesse-light", dark: "vitesse-dark" },
+      themes: { light: "github-light-default", dark: "github-dark-default" },
       defaultColor: false,
       wrap: false,
       transformers: [
+        transformerCommentColor(),
         transformerFileName({ style: "v2", hideDot: false }),
         transformerNotationHighlight(),
         transformerNotationWordHighlight(),
