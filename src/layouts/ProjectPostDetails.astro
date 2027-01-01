@@ -7,6 +7,7 @@ import Tag from "@/components/Tag.astro";
 import Datetime from "@/components/Datetime.astro";
 import BackButton from "@/components/BackButton.astro";
 import BackToTopButton from "@/components/BackToTopButton.astro";
+import TableOfContents from "@/components/TableOfContents.astro";
 import ShareLinks from "@/components/ShareLinks.astro";
 import { slugifyStr } from "@/utils/slugify";
 import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
@@ -22,7 +23,7 @@ const { post, posts } = Astro.props;
 
 const { title, description, pubDatetime, tags } = post.data;
 
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 
 const ogImageUrl = post.data.ogImage
   ? typeof post.data.ogImage === "string"
@@ -82,12 +83,16 @@ function getProjectPostUrl(projectPost: CollectionEntry<"projects">) {
         <ShareLinks title={title} compact />
       </div>
     </div>
-    <article
-      id="article"
-      class="app-prose mx-auto mt-12 max-w-app prose-pre:bg-muted"
-    >
-      <Content />
-    </article>
+    <TableOfContents {headings} variant="inline" />
+    <div class="relative mt-12">
+      <article
+        id="article"
+        class="app-prose mx-auto max-w-app prose-pre:bg-muted"
+      >
+        <Content />
+      </article>
+      <TableOfContents {headings} variant="side" />
+    </div>
 
     <hr class="my-8 border-dashed" />
 

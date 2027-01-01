@@ -1,0 +1,158 @@
+---
+import type { MarkdownHeading } from "astro";
+import IconChevronRight from "@/assets/icons/IconChevronRight.svg";
+
+export interface Props {
+  headings: MarkdownHeading[];
+  /** side: 広い画面で本文の右の余白に置く / inline: 本文の前に折りたたんで置く */
+  variant: "side" | "inline";
+}
+
+const { headings, variant } = Astro.props;
+
+// h1 から書き始めている古い記事もあるので、一番大きい見出しから 2 段ぶんを使う
+const top = Math.min(...headings.map(h => h.depth));
+const items = headings.filter(h => h.depth <= top + 1);
+
+type Section = MarkdownHeading & { children: MarkdownHeading[] };
+const sections: Section[] = [];
+for (const h of items) {
+  const parent = sections.at(-1);
+  if (h.depth > top && parent) parent.children.push(h);
+  else sections.push({ ...h, children: [] });
+}
+---
+
+{
+  items.length >= 3 && variant === "side" && (
+    <aside
+      data-pagefind-ignore
+      class="absolute inset-y-0 start-full ms-10 hidden w-[min(15rem,calc(50vw-27.5rem))] xl:block"
+    >
+      <nav
+        data-toc
+        aria-label="目次"
+        class="sticky top-10 max-h-[calc(100vh-10rem)] [scrollbar-width:none] overflow-y-auto text-[0.8125rem] leading-normal"
+      >
+        <p class="mb-3 font-bold text-heading">目次</p>
+        <ol class="space-y-2">
+          {sections.map(s => (
+            <li data-toc-section class="group/toc">
+              <a
+                href={`#${s.slug}`}
+                class="line-clamp-3 text-foreground/75 hover:text-accent aria-[current]:font-bold aria-[current]:text-accent"
+              >
+                {s.text}
+              </a>
+              {s.children.length > 0 && (
+                <ol class="mt-2 hidden space-y-1.5 ps-3 group-data-[open]/toc:block">
+                  {s.children.map(c => (
+                    <li>
+                      <a
+                        href={`#${c.slug}`}
+                        class="line-clamp-2 text-xs leading-normal text-foreground/75 hover:text-accent aria-[current]:font-bold aria-[current]:text-accent"
+                      >
+                        {c.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </aside>
+  )
+}
+
+{
+  items.length >= 3 && variant === "inline" && (
+    <details
+      data-pagefind-ignore
+      class="group/toc mt-8 border-y border-border text-[0.9375rem] xl:hidden"
+    >
+      <summary class="flex cursor-pointer list-none items-center justify-between py-3 font-bold text-heading [&::-webkit-details-marker]:hidden">
+        目次
+        <IconChevronRight class="size-5 transition-transform group-open/toc:rotate-90" />
+      </summary>
+      <ol class="space-y-2.5 pb-5 leading-normal">
+        {sections.map(s => (
+          <li>
+            <a href={`#${s.slug}`} class="hover:text-accent">
+              {s.text}
+            </a>
+            {s.children.length > 0 && (
+              <ol class="mt-2 space-y-2 ps-4 text-sm text-foreground/75">
+                {s.children.map(c => (
+                  <li>
+                    <a href={`#${c.slug}`} class="hover:text-accent">
+                      {c.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </li>
+        ))}
+      </ol>
+    </details>
+  )
+}
+
+<script is:inline data-astro-rerun>
+  /** 読んでいる見出しを目次で示し、その章の小見出しだけを開く */
+  (() => {
+    const nav = document.querySelector("[data-toc]");
+    if (!nav) return;
+
+    const entries = [...nav.querySelectorAll("a")].flatMap(link => {
+      const id = decodeURIComponent(link.hash.slice(1));
+      const heading = document.getElementById(id);
+      return heading ? [{ link, heading }] : [];
+    });
+    let current = null;
+
+    function update() {
+      const root = document.documentElement;
+      // 最後の章が短いと見出しが上まで届かないので、一番下まで来たら最後を示す
+      const atEnd = root.scrollTop + root.clientHeight >= root.scrollHeight - 2;
+      const passed = entries.filter(
+        ({ heading }) => heading.getBoundingClientRect().top <= 64
+      );
+      const next = (atEnd ? entries : passed).at(-1)?.link ?? null;
+      if (next === current) return;
+
+      current?.removeAttribute("aria-current");
+      next?.setAttribute("aria-current", "location");
+      current = next;
+
+      const open = next?.closest("[data-toc-section]");
+      for (const section of nav.querySelectorAll("[data-toc-section]")) {
+        section.toggleAttribute("data-open", section === open);
+      }
+
+      // 目次が画面より長い時は、現在地が見える位置まで目次の中だけを動かす
+      if (!next) {
+        nav.scrollTop = 0;
+        return;
+      }
+      const box = nav.getBoundingClientRect();
+      const rect = next.getBoundingClientRect();
+      if (rect.top < box.top || rect.bottom > box.bottom) {
+        nav.scrollTop += rect.top - box.top - box.height / 3;
+      }
+    }
+
+    let ticking = false;
+    document.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        update();
+        ticking = false;
+      });
+    });
+    update();
+  })();
+</script>

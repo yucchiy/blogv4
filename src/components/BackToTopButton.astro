@@ -1,34 +1,28 @@
 ---
 import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
-import IconArrowNarrowUp from "@/assets/icons/IconArrowNarrowUp.svg";
 ---
 
 <div
   id="btt-btn-container"
   class:list={[
     "fixed end-4 bottom-8 z-50",
-    "md:sticky md:end-auto md:float-end md:me-1",
+    // 広い画面では本文の右の余白に出し、目次と左端をそろえる
+    "md:end-[max(1rem,calc(50%-29.5rem))]",
     "translate-y-14 opacity-0 transition duration-500",
   ]}
 >
   <button
     data-button="back-to-top"
-    class:list={[
-      "group relative bg-background px-2 py-1",
-      "size-14 rounded-full shadow-xl",
-      "md:h-8 md:w-fit md:rounded-md md:shadow-none md:focus-visible:rounded-none",
-      "md:bg-background/35 md:bg-clip-padding md:backdrop-blur-lg",
-    ]}
+    class="group relative size-14 cursor-pointer rounded-full bg-background shadow-xl md:size-12"
   >
     <span
       id="progress-indicator"
-      class="absolute inset-0 -z-10 block size-14 scale-110 rounded-full bg-transparent md:hidden md:h-8 md:rounded-md"
+      class="absolute inset-0 -z-10 block scale-110 rounded-full bg-transparent"
     ></span>
-    <IconChevronLeft class="inline-block rotate-90 md:hidden" />
-    <span class="sr-only text-sm group-hover:text-accent md:not-sr-only">
-      <IconArrowNarrowUp class="inline-block size-4" />
-      Back To Top
-    </span>
+    <IconChevronLeft
+      class="inline-block rotate-90 transition-colors group-hover:text-accent"
+    />
+    <span class="sr-only">Back To Top</span>
   </button>
 </div>
 
@@ -40,7 +34,6 @@ import IconArrowNarrowUp from "@/assets/icons/IconArrowNarrowUp.svg";
     const btnContainer = document.querySelector("#btt-btn-container");
     const backToTopBtn = document.querySelector("[data-button='back-to-top']");
     const progressIndicator = document.querySelector("#progress-indicator");
-    const footer = document.querySelector("footer");
 
     if (!rootElement || !btnContainer || !backToTopBtn || !progressIndicator)
       return;
@@ -73,8 +66,9 @@ import IconArrowNarrowUp from "@/assets/icons/IconArrowNarrowUp.svg";
         lastVisible = isVisible;
       }
 
-      // Adjust button position when footer is visible (mobile only)
-      if (footer && window.innerWidth < 768) {
+      // 本文の列に重なる幅では、フッターの文字を隠さない高さまで上げる
+      const footer = document.querySelector("footer");
+      if (footer && window.innerWidth < 1008) {
         const footerRect = footer.getBoundingClientRect();
         const viewportHeight = window.innerHeight;
 
@@ -84,6 +78,8 @@ import IconArrowNarrowUp from "@/assets/icons/IconArrowNarrowUp.svg";
         } else {
           btnContainer.style.bottom = "";
         }
+      } else {
+        btnContainer.style.bottom = "";
       }
     }
 
