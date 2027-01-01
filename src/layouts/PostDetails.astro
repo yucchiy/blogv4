@@ -265,6 +265,16 @@ const nextPost =
       codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
       wrapper.appendChild(codeBlock);
 
+      // 1 行目が長くてボタンと重なる時は、コードをボタンの下まで下げる
+      const firstLine = codeBlock.querySelector(".line");
+      if (
+        firstLine &&
+        firstLine.getBoundingClientRect().right >
+          copyButton.getBoundingClientRect().left
+      ) {
+        codeBlock.style.paddingTop = "2.25rem";
+      }
+
       copyButton.addEventListener("click", async () => {
         await copyCode(codeBlock, copyButton);
       });
